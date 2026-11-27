@@ -17,5 +17,6 @@ Italics mark letters supplied or replaced by the editor, and < > omitted parts o
 division into chapters and paragraphs are the editor's.
 
 The text was taken from Markdown conversions of the PDFs' own text layer (no OCR) and checked page by page against the
-12 pt text of the PDFs, to exclude the apparatus; it has not been proofread against the page images. A word broken at a line end
-may keep its hyphen where it could not be told apart from a real one.
+12 pt text of the PDFs, to exclude the apparatus; it has not been proofread against the page images. Words broken at a
+printed line end are joined; hyphens the editor writes (sandhi consonants as in *ca-m-anuprāpta*, vowel hiatus, lists
+of names and section titles) are kept.
