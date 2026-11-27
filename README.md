@@ -17,4 +17,5 @@ Italics mark letters supplied or replaced by the editor, and < > omitted parts o
 division into chapters and paragraphs are the editor's.
 
 The text was taken from Markdown conversions of the PDFs' own text layer (no OCR) and checked page by page against the
-12 pt text of the PDFs, to exclude the apparatus; it has not been proofread against the page images.
+12 pt text of the PDFs, to exclude the apparatus; it has not been proofread against the page images. A word broken at a line end
+may keep its hyphen where it could not be told apart from a real one.
