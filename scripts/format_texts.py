@@ -4,11 +4,15 @@
 Files still holding HTML tags are converted in place; converted files are left as they are. The
 editor's italics and bold become Markdown, verse keeps its lines (two trailing spaces), and the
 references to the pages of Senart's edition and the folios of the manuscripts are removed.
+
+data/spaces.tsv lists the word spaces that the PDF's text layer lost where a footnote number or a
+lacuna stood between two words (checked against the pages); they are restored before the conversion.
 """
 
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
 import layout
 import readable
@@ -25,8 +29,25 @@ REFERENCES = (
 )
 
 
+def restore_spaces(name: str, body: str) -> str:
+    """Insert (+) the word spaces of data/spaces.tsv between "left" and "right"."""
+    table = Path(__file__).resolve().parent.parent / "data" / "spaces.tsv"
+    places = []
+    for row in table.read_text(encoding="utf-8").split("\n")[1:]:
+        if not row or row.split("\t")[0] != name:
+            continue
+        _, _, left, right, occurrence = row.split("\t")
+        found = [m.start() for m in re.finditer(f"(?={re.escape(left + right)})", body)]
+        if not found or (len(found) > 1 and not occurrence):
+            raise SystemExit(f"{name}: data/spaces.tsv: {left!r} {right!r} found {len(found)} times")
+        places.append(found[int(occurrence or 1) - 1] + len(left))
+    for at in sorted(places, reverse=True):
+        body = body[:at] + " " + body[at:]
+    return body
+
+
 def convert(path, front, body, log) -> str:
-    body = body.strip("\n")
+    body = restore_spaces(path.stem, body).strip("\n")
     title_line, body = body.split("\n", 1)
     body = re.sub(r"\\([<>])", r"\1", body)
     body = re.sub(r"<sup>(.*?)</sup>", lambda m: m[1].translate(SUPERSCRIPT), body)
@@ -73,11 +94,12 @@ def convert(path, front, body, log) -> str:
             blocks.append(layout.para(text))
     flush()
     front.rename("edition", "source_edition")
+    front.replace("title", "(Vol ", "(Vol. ")
     front.replace("conventions", "(Sen. 12) page of Senart's edition; (115r) folio of ms. Sa. ", "")
     front.replace("conventions", " The lines under each section title give its place in Sa, Na and Senart.",
                   " ʸᵃ: letters printed raised.")
     front.replace("omitted", "with its section titles and references is given", "with its section titles is given")
-    return layout.document(front, readable.escape(title_line[2:]), blocks)
+    return layout.document(front, readable.escape(front.get("title")), blocks)
 
 
 if __name__ == "__main__":
