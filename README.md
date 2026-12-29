@@ -12,7 +12,7 @@ University), for the [MEOBTIS](https://meobtis.github.io) index of Buddhist text
 Only the Sanskrit is given, with the section titles. The introduction, apparatus and footnotes are not reproduced. Please
 cite the printed volumes.
 
-Italics mark letters supplied or replaced by the editor, and < > omitted parts of the text supplied. Punctuation and the
+Italics mark letters supplied or replaced by the editor, and ⟨ ⟩ omitted parts of the text supplied. Punctuation and the
 division into chapters and paragraphs are the editor's.
 
 The text was taken from Markdown conversions of the PDFs' own text layer (no OCR) and checked page by page against the
